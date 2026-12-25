@@ -87,8 +87,9 @@ saved, and the saved game is loaded in a new run.
 x64 and publishes both as a GitHub release. It asks for a version tag such as `v1.0.0`.
 
 The workflow gets the original game from the release tagged `original-files` in this repository, so
-that the archive never enters the git history. To set that up again, create a pre-release with that
-tag and attach `civilization.zip` to it.
+that the archive never enters the git history. This has to be set up once: under *Releases > Draft a
+new release*, create the tag `original-files`, attach `civilization.zip`, tick *Set as a pre-release* and
+publish it.
 
 **The packages contain the original game's code and data. Keep this repository private.** The
 workflow refuses to run if the repository is public.
