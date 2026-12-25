@@ -1,0 +1,24 @@
+# The original game and anything derived from it: supplied by each user, never committed
+/civilization.zip
+*.sit
+*.SIT
+*.zip
+*.dsk
+*.img
+*.rsrc
+CivilizationData/
+build/
+dist/
+/civilization
+/civilization.exe
+SDL2.dll
+
+# Local environment and tooling
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ruff_cache/
+.claude/
+CLAUDE.local.md
+game.local.toml

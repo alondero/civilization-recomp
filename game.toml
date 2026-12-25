@@ -1,0 +1,40 @@
+# Civilization. Build with:  python -m centris build .
+[game]
+name = "Civilization"
+exe = "civilization"  # civilization.exe on Windows; written next to this file
+data_dir = "CivilizationData"  # saves and preferences live here, next to the executable
+default_save = "Civilization.save"
+
+[source]
+# Your own copy of the original game: a StuffIt/Compact Pro archive, a disk image or a MacBinary
+# file. It is not committed; set the real path in game.local.toml or pass --source to the build.
+archive = "civilization.zip"
+app = "CivilizationDisk1.dsk:Civilization™"
+# The release this project is made for; another one is rejected.
+rsrc_sha256 = "22bc90f3fa7a9db95339236bdafc4fea39af6f48b4d6d9d040499dfb7c47425e"
+
+# Documents the game opens at run time are copied into the data folder:
+[[source.files]]
+from = "CivilizationDisk1.dsk:Civ Data 1"
+
+[[source.files]]
+from = "CivilizationDisk2.dsk:Civ Data 2"
+
+[[source.files]]
+from = "CivilizationDisk3.dsk:Civ Data 3"
+
+[[source.files]]
+from = "CivilizationDisk4.dsk:Civ Data 4"
+
+[[source.files]]
+from = "CivilizationDisk2.dsk:Civ Data B/W"
+
+[[source.files]]
+from = "CivilizationDisk4.dsk:Civ Sounds"
+
+[runtime]
+scale = 2  # screen pixels per Mac pixel; 0 remembers the user's choice
+controls = "classic"  # "classic" System 7 look, or "modern" flat desktop-style controls
+backend = "auto"  # auto: win32 on Windows, sdl2 on Linux
+screen_depth = 8  # the game picks its 256-colour data files
+screen = "640x480"
