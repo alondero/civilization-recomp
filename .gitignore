@@ -9,6 +9,8 @@
 CivilizationData/
 build/
 dist/
+*.apk
+*.keystore
 /civilization
 /civilization.exe
 SDL2.dll
