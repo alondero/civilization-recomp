@@ -33,11 +33,156 @@ from = "CivilizationDisk2.dsk:Civ Data B/W"
 from = "CivilizationDisk4.dsk:Civ Sounds"
 
 [runtime]
-scale = 2  # screen pixels per Mac pixel; 0 remembers the user's choice
-controls = "classic"  # "classic" System 7 look, or "modern" flat desktop-style controls
-backend = "auto"  # auto: win32 on Windows, sdl2 on Linux
+stage = "desktop"  # one window, full screen on first launch; the player can go back to separate windows
+scale = 0  # with separate windows: pick a size that fits the desktop and remember the player's choice
+controls = "modern"
+enhancements_menu = true  # the way into Preferences from the menu bar
+accent = "#C9A24B"
+backend = "auto"  # auto: SDL2, and win32 on a Windows computer without the SDL2 library
 screen_depth = 8  # the game picks its 256-colour data files
-screen = "640x480"
+
+# The map takes the room that the two panels leave; the game redraws itself at any size.
+[[runtime.dock]]
+window = "World Map"
+edge = "left"
+
+[[runtime.dock]]
+window = "Status"
+edge = "left"
+
+[[runtime.dock]]
+window = "Local Map"
+edge = "fill"
+
+# The game's own File > Options, so that everything is in one place. It keeps them with each saved game.
+[[runtime.preference]]
+menu = "Options"
+item = "Instant Advice"
+hint = "Explain things as they first come up"
+default = true
+
+[[runtime.preference]]
+menu = "Options"
+item = "Auto Save"
+hint = "Keep a saved game up to date while you play"
+default = true
+
+[[runtime.preference]]
+menu = "Options"
+item = "End of Turn"
+hint = "Wait for you before each turn ends"
+default = false
+
+[[runtime.preference]]
+menu = "Options"
+item = "Animations"
+hint = "Animate battles and events"
+default = true
+
+[[runtime.preference]]
+menu = "Options"
+item = "Sound"
+hint = "Music and sound effects"
+default = true
+
+[[runtime.preference]]
+menu = "Options"
+item = "Enemy Moves"
+hint = "Show what the other civilizations do"
+default = true
+
+[[runtime.preference]]
+menu = "Options"
+item = "Civilopedia Text"
+hint = "Explain each discovery"
+default = true
+
+[[runtime.preference]]
+menu = "Options"
+item = "Palace"
+hint = "Offer additions to your palace"
+default = true
+
+# High-resolution pointers, by the original resource ID. tools/make_cursors.py draws the pictures.
+[[runtime.cursor]]
+id = 129
+image = "art/cursors/torch.png"
+hotspot = [2, 2]
+
+[[runtime.cursor]]
+id = 128
+image = "art/cursors/hand.png"
+hotspot = [45, 48]
+
+[[runtime.cursor]]
+id = 130
+image = "art/cursors/crosshair.png"
+hotspot = [45, 45]
+
+[[runtime.cursor]]
+id = 131
+image = "art/cursors/globe.png"
+hotspot = [48, 45]
+
+[[runtime.cursor]]
+id = 132
+image = "art/cursors/hourglass.png"
+hotspot = [48, 48]
+
+[[runtime.cursor]]
+id = 133
+image = "art/cursors/go_to.png"
+hotspot = [90, 5]
+
+[[runtime.cursor]]
+id = 134
+image = "art/cursors/question.png"
+hotspot = [48, 45]
+
+[[runtime.cursor]]
+id = 135
+image = "art/cursors/zoom.png"
+hotspot = [5, 5]
+
+[[runtime.cursor]]
+id = 136
+image = "art/cursors/north.png"
+hotspot = [45, 5]
+
+[[runtime.cursor]]
+id = 137
+image = "art/cursors/northeast.png"
+hotspot = [84, 12]
+
+[[runtime.cursor]]
+id = 138
+image = "art/cursors/east.png"
+hotspot = [90, 45]
+
+[[runtime.cursor]]
+id = 139
+image = "art/cursors/southeast.png"
+hotspot = [84, 84]
+
+[[runtime.cursor]]
+id = 140
+image = "art/cursors/south.png"
+hotspot = [45, 90]
+
+[[runtime.cursor]]
+id = 141
+image = "art/cursors/southwest.png"
+hotspot = [12, 84]
+
+[[runtime.cursor]]
+id = 142
+image = "art/cursors/west.png"
+hotspot = [6, 45]
+
+[[runtime.cursor]]
+id = 143
+image = "art/cursors/northwest.png"
+hotspot = [12, 12]
 
 [android]
 icon = "original"
