@@ -9,15 +9,19 @@ here as the `centris/` submodule. This repository keeps only what is specific to
 
 ## Playing
 
-    civilization.exe [--scale N] [--data-dir DIR]       (Windows)
-    ./civilization [--scale N] [--data-dir DIR]         (Linux)
+    civilization.exe [--data-dir DIR]       (Windows)
+    ./civilization [--data-dir DIR]         (Linux)
 
 - Click to skip the introduction, then choose a new world, Earth, or a saved game.
 - Orders are menu commands with the shortcuts shown in the Orders menu: Ctrl+B builds a city,
   Ctrl+F fortifies, and so on. Move the blinking unit with the arrow keys, or press Space to leave
   it where it is. The turn ends by itself once every unit has had its orders.
 - Saved games are written wherever you choose; the dialog starts in `CivilizationData`.
-- `--scale N` sets how many screen pixels draw each Mac pixel. The Command key is **Ctrl**.
+- The Command key is **Ctrl**.
+- The game fills the screen, with the World Map and Status docked beside the Local Map. **Alt+Enter** or **F11** switches
+  between full screen and a window.
+- **F10**, or the button at the right of the menu bar, opens Preferences: picture, sound, pointers and the game's own options.
+  "Separate windows" brings back one native window for each window of the original.
 - The game's documents and its saved files are in `CivilizationData`, next to the program. Keep the two
   together.
 
@@ -47,7 +51,8 @@ git-ignored. Do not commit them.
 
 ## Building
 
-Needs Python 3.11 or later and a C compiler: MinGW-w64 gcc on Windows; gcc or clang with
+Needs Python 3.11 or later and a C compiler: MinGW-w64 gcc and SDL2 on Windows (in MSYS2,
+`pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-SDL2`; without SDL2 the game keeps its separate windows); gcc or clang with
 `pkg-config libsdl2-dev libfreetype-dev unar` on Debian and Ubuntu.
 
 On Windows, from PowerShell:
@@ -137,6 +142,7 @@ This moves the submodule to the newest `main`, rebuilds from scratch and runs th
 | `centris/` | Centris submodule: the generic recompiler and Toolbox runtime |
 | `game.toml` | This game's configuration: names, source files and runtime settings |
 | `tests/test_game.py` | Recompiler checks and scripted runs of the game |
+| `art/cursors/`, `tools/make_cursors.py` | High-resolution pointers, and the script that draws them |
 | `tools/bump_centris.py` | Moves the submodule forward and checks the result |
 | `.github/workflows/release.yml` | The release pipeline |
 
